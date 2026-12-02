@@ -12,7 +12,7 @@ export function rrf(resultList=[], topK = 3) {
                 fusedMap.set(key, {payload, score: 0});
             }
             const score = 1 / (c + rank);
-            fusedMap.get(key).score = score;
+            fusedMap.get(key).score = fusedMap.get(key).score + score;
         }
     }
     return [...fusedMap.values()].sort((a, b) => b.score - a.score).slice(0, topK);

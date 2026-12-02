@@ -29,7 +29,7 @@ export async function retrieveBM25(query, topK = 5) {
     const termWeights = queryTerms.map((term) => {
 
         const df = chunks.filter(({tokens}) =>  tokens?.includes(term)).length;
-        const idf = Math.log(1 + (N - df + 0.5) / df + 0.5);
+        const idf = Math.log(1 + ((N - df + 0.5) / (df + 0.5)));
         return {
             term,
             idf
@@ -51,10 +51,9 @@ export async function retrieveBM25(query, topK = 5) {
             const tf = tokens.filter((token) => token === term).length;
             const d = tokens.length;
 
-            const lengthNorm = 1 - b + b * (d/avgdl);
+            const lengthNorm = 1 - b + (b * (d/avgdl));
 
-            score = (idf * (tf * (k1 + 1))) / (tf + k1 * lengthNorm);
-            
+            score += (idf * (tf * (k1 + 1))) / (tf + (k1 * lengthNorm));
         }
         return {
             payload,

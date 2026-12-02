@@ -1,5 +1,5 @@
 export function chunkDocument(text='') {
-    console.log("**************** Creating Chunks ********************\n")
+    console.log("**************** Creating Chunks ********************")
     const chunks = text
         .trim()
         .split('\r\n')

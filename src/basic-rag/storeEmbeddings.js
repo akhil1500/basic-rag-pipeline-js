@@ -24,11 +24,11 @@ if (!collectionExists.exists) {
 
 
 export async function storeEmbeddings(filepath='', chunks=[], embeddings=[]) {
-    console.log(`--------------- Upserting Points: ${embeddings.length} ------------------\n`)
+    console.log(`--------------- Upserting Points: ${embeddings.length} ------------------`)
     const points = chunks.map((chunk, index) => ({
         id: randomUUID(),
         vector: embeddings[index],
-        payload: { text: chunk, filepath, paragraphIndex: index },
+        payload: { text: chunk, filepath, paragraphIndex: index + 1 },
     }));
 
     await qdrant.upsert("people", { points });

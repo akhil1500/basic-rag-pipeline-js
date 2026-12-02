@@ -5,6 +5,6 @@ export const EMBEDDING_MODEL_NAME = "text-embedding-3-small";
 export const DOCUMENT_PATHS = [
     "./src/docs/dario.txt",
     "./src/docs/musk.txt",
-    "./src/docs/dario.txt",
-    "./src/docs/dario.txt"
+    "./src/docs/sam.txt",
+    "./src/docs/sundar.txt"
 ]
